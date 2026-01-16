@@ -3,7 +3,6 @@
     display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: cornsilk;
   height: auto;
   min-height: 703px;
 }

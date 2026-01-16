@@ -1,9 +1,7 @@
 import { Component } from "react";
 import styles from "./PhoneContact.module.css";
 
-class PhoneContacts extends Component {
-  render() {
-    const { contacts, onDeleteContact } = this.props;
+function PhoneContacts({contacts, onDeleteContact}) {
     return (
       <ul className={styles.contactList}>
         {contacts.map((contact) => (
@@ -15,6 +13,5 @@ class PhoneContacts extends Component {
       </ul>
     );
   }
-}
 
 export default PhoneContacts;

@@ -1,32 +1,30 @@
-import { Component } from "react";
+import { useState } from "react";
 import styles from './PhoneInput.module.css';
 
-class PhoneInput extends Component {
-  state = {
-    name: '',
-    number: ''
-  };
+function PhoneInput({onAddContact}) {
+  const [number, setNumber] = useState({name: '',
+    number: ''})
 
-  handleChange = (event) => {
+  const handleChange = (event) => {
     const { name, value } = event.target;
-    this.setState({ [name]: value });
+    setNumber(prev => ({...prev, [name]: value }));
   };
 
-  handleSubmit = (event) => {
+  const handleSubmit = (event) => {
     event.preventDefault();
-    this.props.onAddContact(this.state.name, this.state.number);
-    this.setState({ name: '', number: '' });
+    onAddContact(number.name, number.number);
+    setNumber({ name: '', number: '' });
   };
 
-  render() {
-    const { name, number} = this.state;
+ 
+
     return (
-      <form onSubmit={this.handleSubmit} className={styles.phoneForm}>
+      <form onSubmit={handleSubmit} className={styles.phoneForm}>
         <input
           type="text"
           name="name"
-          value={name}
-          onChange={this.handleChange}
+          value={number.name}
+          onChange={handleChange}
           pattern="^[a-zA-Zа-яА-Я]+(([' -][a-zA-Zа-яА-Я]+)*)*$"
           title="Name may contain only letters, apostrophe, dash and spaces"
           required
@@ -36,8 +34,8 @@ class PhoneInput extends Component {
         <input
           type="tel"
           name="number"
-          value={number}
-          onChange={this.handleChange}
+          value={number.number}
+          onChange={handleChange}
           pattern="\+?\d{1,4}?[-.\s]?\(?\d{1,3}?\)?[-.\s]?\d{1,4}[-.\s]?\d{1,4}[-.\s]?\d{1,9}"
           title="Phone number must be digits and can contain spaces, dashes, parentheses and can start with +"
           required
@@ -48,6 +46,5 @@ class PhoneInput extends Component {
       </form>
     );
   }
-}
 
 export default PhoneInput;
